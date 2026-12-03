@@ -1,0 +1,45 @@
+// Dim_Date: Modeling > New table
+Dim_Date =
+ADDCOLUMNS(
+    CALENDAR(DATE(2016,1,1), DATE(2026,12,31)),
+    "Year", YEAR([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "MonthNo", MONTH([Date])
+)
+
+// Create a table called _Measures (Enter data, one blank column), then add these measures to it
+Total Titles = COUNTROWS(Titles)
+Avg IMDb = AVERAGE(Titles[imdb_score])
+Total Votes = SUM(Titles[votes])
+Movies = CALCULATE([Total Titles], Titles[type] = "Movie")
+TV Shows = CALCULATE([Total Titles], Titles[type] = "TV Show")
+Movie % = DIVIDE([Movies], [Total Titles])
+
+// FILTER
+High Rated Titles = COUNTROWS( FILTER( Titles, Titles[imdb_score] >= 7.5 ) )
+High Rated Avg Votes = AVERAGEX( FILTER( Titles, Titles[imdb_score] >= 7.5 ), Titles[votes] )
+
+// SWITCH
+Rating Tier =
+SWITCH( TRUE(),
+    [Avg IMDb] >= 8, "Excellent",
+    [Avg IMDb] >= 7, "Good",
+    [Avg IMDb] >= 6, "Average",
+    "Low" )
+
+Rating Color =
+SWITCH( TRUE(),
+    [Avg IMDb] >= 7.5, "#46D369",
+    [Avg IMDb] >= 6.5, "#F5C518",
+    "#E50914" )
+
+// Time intelligence (relationship: Titles[DateAdded] -> Dim_Date[Date])
+Titles YTD = TOTALYTD([Total Titles], Dim_Date[Date])
+Titles PY = CALCULATE([Total Titles], SAMEPERIODLASTYEAR(Dim_Date[Date]))
+Titles YoY % = DIVIDE([Total Titles] - [Titles PY], [Titles PY])
+YoY Label = IF(ISBLANK([Titles YoY %]), "–", FORMAT([Titles YoY %], "▲ 0.0%;▼ 0.0%"))
+
+Top Genre = MAXX( TOPN(1, VALUES(Dim_Genre[Genre]), [Total Titles]), Dim_Genre[Genre] )
+Top Country = MAXX( TOPN(1, VALUES(Dim_Country[Country]), [Total Titles]), Dim_Country[Country] )
+
+// Field parameter (Modeling > New parameter > Fields): add [Total Titles], [Avg IMDb], [Total Votes]

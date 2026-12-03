@@ -1,0 +1,18 @@
+{
+  "name": "Netflix 2026",
+  "dataColors": ["#E50914","#F5C518","#46D369","#00A8E1","#8E8E93","#B20710"],
+  "background": "#0B0B0F",
+  "foreground": "#F5F5F1",
+  "tableAccent": "#E50914",
+  "good": "#46D369", "neutral": "#F5C518", "bad": "#E50914",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#F5F5F1"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#B3B3B3"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#F5F5F1"}
+  },
+  "visualStyles": {"*": {"*": {
+    "background": [{"color": {"solid": {"color": "#16161C"}}, "transparency": 0}],
+    "border": [{"show": true, "color": {"solid": {"color": "#26262E"}}, "radius": 12}],
+    "title": [{"show": true, "fontColor": {"solid": {"color": "#F5F5F1"}}}]
+  }}}
+}
